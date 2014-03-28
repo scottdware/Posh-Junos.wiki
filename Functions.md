@@ -69,3 +69,9 @@ Exiting configuration mode
 
 [03/28/2014 10:06:31] Closing connection to 192.168.1.254.
 ```
+
+#### Screenshots
+
+![](https://raw.githubusercontent.com/scottdware/images/master/console1.jpg)
+
+![](https://raw.githubusercontent.com/scottdware/images/master/console2.jpg)
