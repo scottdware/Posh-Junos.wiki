@@ -32,12 +32,14 @@ Now we move ahead to the .CSV file, and how we reference this value.
 
 #### CSV File Format
 
-First off, you must have a header row in your .CSV file, as it will help determine what items you want to configure. The format is typical of any .CSV file, except for the fact that the **_first three columns_** must be `device, user, password`.
+First off, you **_must_** have a header row in your .CSV file, as it will help determine what items you want to configure. The format is typical of any .CSV file, except for the fact that the **_first three columns_** must be `device, user, password`.
 
 ![](https://raw.githubusercontent.com/scottdware/images/master/csv1.jpg)
 
-After these three columns, then you can place any other configurable items you wish. If you remember back in our example configuration file above, our first variable started with `{0}`. This number references the first column that you can use to store your configurable items. So basically it's the 4th column, as the first three are reserved.
+All subsequent column names must **_NOT_** contain the following characters: `- _ <space>`. I recommend using "camelCase" style naming.
 
-So in this case, you want to configure a source IP address for logging, you could name your column `sourceIP` and your .CSV file would look like the following:
+After these three columns, then you can place any other configurable items you wish. If you remember back in our example configuration file, our first variable started with `{0}`. This number references the first column that you can use to store your configurable items. So basically it's the 4th column, as the first three are reserved.
+
+For example, you are configuring a source IP address for logging, so you could name your column `sourceIP` and your .CSV file would look like the following:
 
 ![](https://raw.githubusercontent.com/scottdware/images/master/csv2.jpg)
