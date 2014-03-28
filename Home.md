@@ -6,5 +6,4 @@ Welcome to the Posh-Junos wiki! You will find more detailed information here abo
 
 ### To-do's
 
-- Add more functions to retrieve (custom) information (i.e. show commands, etc.).
-- Update auto-install feature to download and install prerequisite modules.
+Please check the [issues](https://github.com/scottdware/Posh-Junos/issues) page for any enhancements and/or feature requests.
