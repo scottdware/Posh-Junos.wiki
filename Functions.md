@@ -46,3 +46,26 @@ For example, you are configuring a source IP address for logging, so you could n
 ![](https://raw.githubusercontent.com/scottdware/images/master/csv2.jpg)
 
 If you have a lot more items, then in your configuration file just be sure to match the columns in sequential order. So `{1}` would be column 5 (E), `{2}` would be column 6 (F), etc.
+
+#### Log File
+
+If you specified sending your logs to a file, then the file will look like something similar to this:
+
+```
+[03/28/2014 10:05:07] Starting configuration on firewall-1.company.com...
+[03/28/2014 10:05:08] ERROR: Couldn't establish a connection to firewall-1.company.com.
+[03/28/2014 10:05:08] Please verify your credentials, and that the device is reachable.
+[03/28/2014 10:05:22] Starting configuration on 192.168.1.254...
+warning: Clustering enabled; using private edit
+warning: uncommitted changes will be discarded on exit
+Entering configuration mode
+node0: 
+configuration check succeeds
+node1: 
+commit complete
+node0: 
+commit complete
+Exiting configuration mode
+
+[03/28/2014 10:06:31] Closing connection to 192.168.1.254.
+```
