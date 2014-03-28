@@ -36,3 +36,8 @@ First off, you must have a header row in your .CSV file, as it will help determi
 
 ![](https://raw.githubusercontent.com/scottdware/images/master/csv1.jpg)
 
+After these three columns, then you can place any other configurable items you wish. If you remember back in our example configuration file above, our first variable started with `{0}`. This number references the first column that you can use to store your configurable items. So basically it's the 4th column, as the first three are reserved.
+
+So in this case, you want to configure a source IP address for logging, you could name your column `sourceIP` and your .CSV file would look like the following:
+
+![](https://raw.githubusercontent.com/scottdware/images/master/csv2.jpg)
