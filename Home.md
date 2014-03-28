@@ -4,5 +4,5 @@ Welcome to the Posh-Junos wiki! You will find more detailed information here abo
 
 ### To-do's
 
-- Add more functions to retrieve information (i.e. show commands, etc.).
+- Add more functions to retrieve (custom) information (i.e. show commands, etc.).
 - Update auto-install feature to download and install prerequisite modules.
