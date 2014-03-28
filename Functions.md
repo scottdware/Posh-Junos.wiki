@@ -37,10 +37,12 @@ First off, you **_must_** have a header row in your .CSV file, as it will help d
 ![](https://raw.githubusercontent.com/scottdware/images/master/csv1.jpg)
 
 - All subsequent column names must **_NOT_** contain the following characters: `- _ <space>`. I recommend using "camelCase" style naming.
-- If you have values that contain a space, such as an interface description...please enclose them in double-quotes "".
+- If you have values that contain a space, such as an interface description...please enclose them in double-quotes `""`.
 
 After these three columns, then you can place any other configurable items you wish. If you remember back in our example configuration file, our first variable started with `{0}`. This number references the first column that you can use to store your configurable items. So basically it's the 4th column, as the first three are reserved.
 
 For example, you are configuring a source IP address for logging, so you could name your column `sourceIP` and your .CSV file would look like the following:
 
 ![](https://raw.githubusercontent.com/scottdware/images/master/csv2.jpg)
+
+If you have a lot more items, then in your configuration file just be sure to match the columns in sequential order. So `{1}` would be column 5, `{2}` would be column 6, etc.
