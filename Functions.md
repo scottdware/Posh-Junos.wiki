@@ -15,5 +15,19 @@ This function allows you to configure multiple Junos devices using a template-st
 
 #### Config File Format
 
+All of the commands must be in `set` format, and the custom value that you want to configure must be referenced by using the following format:
+
+`{<number>}`
+
+This variable will be referenced in the .CSV file (see the section below for details) that will hold our configuration for that item. The number **__must__** start at 0, and can continue for as many items as you wish to configure.
+
+For example, say we want to configure logging on a few devices, but each of them will be sourced from a different address/IP. We create a configuration file that looks like the following:
+
+```
+set system syslog source-address {0}
+set system syslog host 1.1.1.1 port 514
+```
+
+Now we move ahead to the .CSV file, and how we reference this value.
 
 #### CSV File Format
