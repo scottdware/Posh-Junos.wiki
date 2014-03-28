@@ -45,4 +45,4 @@ For example, you are configuring a source IP address for logging, so you could n
 
 ![](https://raw.githubusercontent.com/scottdware/images/master/csv2.jpg)
 
-If you have a lot more items, then in your configuration file just be sure to match the columns in sequential order. So `{1}` would be column 5, `{2}` would be column 6, etc.
+If you have a lot more items, then in your configuration file just be sure to match the columns in sequential order. So `{1}` would be column 5 (E), `{2}` would be column 6 (F), etc.
