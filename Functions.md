@@ -1,3 +1,5 @@
+- [Invoke-JunosConfig](https://github.com/scottdware/Posh-Junos/wiki/Functions#invoke-junosconfig)
+
 ### `Invoke-JunosConfig`
 
 This function allows you to configure multiple Junos devices using a template-style format. The command takes two mandatory arguments, and one optional one:
