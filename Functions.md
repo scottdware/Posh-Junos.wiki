@@ -32,5 +32,7 @@ Now we move ahead to the .CSV file, and how we reference this value.
 
 #### CSV File Format
 
-First off, you must have a header row in your .CSV file, as it will help determine what items you want to configure. The format is typical of any .CSV file, except for the fact that the **_first three columns_** must be as follows:
+First off, you must have a header row in your .CSV file, as it will help determine what items you want to configure. The format is typical of any .CSV file, except for the fact that the **_first three columns_** must be `device, user, password`.
+
+![](https://github.com/scottdware/images/csv1.jpg)
 
