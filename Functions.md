@@ -11,7 +11,7 @@ This function allows you to configure multiple Junos devices using a template-st
 
 **Optional**
 - `LogFile`
-    - If you have this option specified, all of the results will be logged to a file that you specify.
+    - If you have this option specified, all of the results will be logged to a file that you specify. Please note that if you are configuring a lot of devices, and you don't log to a file, your console can get filled up quite a bit.
 
 #### Config File Format
 
