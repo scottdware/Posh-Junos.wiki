@@ -102,6 +102,7 @@ This function allows you to execute commands on a given Junos device. The comman
 Here are some examples of how this command can be used.
 
 **Single command**
+
 `Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine"`
 
 Will prompt you for a password, and display the following:
@@ -132,6 +133,7 @@ Routing Engine status:
 ```
 
 **Multiple commands**
+
 `Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine; show system storage"`
 
 Then the output will look similar to this:
