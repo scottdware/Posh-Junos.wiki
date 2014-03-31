@@ -99,6 +99,8 @@ This function allows you to execute commands on a given Junos device. The comman
 
 #### Examples
 
+Executing the command:
+
 `Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine"`
 
 Will prompt you for a password, and display the following:
