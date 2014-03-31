@@ -85,7 +85,7 @@ This function allows you to execute commands on a given Junos device. The comman
     - The Junos device you wish to execute the command on.
 
 - `Command`
-    - The command that you want to execute. Please enclose in double quotes "".
+    - The command that you want to execute. Please enclose in double quotes "". To execute multiple commands, separate them using a ; (see examples). You can also specify a file that has the commands you want to run (one per line). This is good for quick configuration of devices, also!
 
 - `User`
     - The username you want to execute the command as.
@@ -99,8 +99,9 @@ This function allows you to execute commands on a given Junos device. The comman
 
 #### Examples
 
-Executing the command:
+Here are some examples of how this command can be used.
 
+**Single command**
 `Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine"`
 
 Will prompt you for a password, and display the following:
@@ -130,8 +131,7 @@ Routing Engine status:
                                        0.44       0.40       0.37
 ```
 
-If you specified multiple commands, like:
-
+**Multiple commands**
 `Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine; show system storage"`
 
 Then the output will look similar to this:
@@ -176,4 +176,28 @@ procfs                  4.0K       4.0K         0B      100%  /proc
 devfs                   1.0K       1.0K         0B      100%  /jail/dev
 /dev/md3                 63M       4.0K        58M        0%  /mfs/var/run/utm
 /dev/md4                1.8M       4.0K       1.7M        0%  /jail/mfs
+```
+
+**Executing commands from a file**
+
+Say you have a file named `commands.txt` and it has the following commands:
+
+```
+configure
+set system host-name firewall-1
+set system ntp server 192.168.1.2
+commit and-quit
+```
+
+Now you want to configure a device quickly with this file. Execute the following command:
+
+`Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command commands.txt`
+
+And your output should be something like:
+
+```
+Password: ********
+Entering configuration mode
+commit complete
+Exiting configuration mode
 ```
