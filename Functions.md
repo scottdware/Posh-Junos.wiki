@@ -75,3 +75,24 @@ Exiting configuration mode
 ![](https://raw.githubusercontent.com/scottdware/images/master/console1.jpg)
 
 ![](https://raw.githubusercontent.com/scottdware/images/master/console2.jpg)
+
+### `Invoke-RpcCommand`
+
+This function allows you to execute commands on a given Junos device. The command takes the following arguments:
+
+**Mandatory**
+- `Device`
+    - The Junos device you wish to execute the command on.
+
+- `Command`
+    - The command that you want to execute. Please enclose in double quotes "".
+
+- `User`
+    - The username you want to execute the command as.
+
+**Optional**
+- `Password`
+    - The password for the username specified. If you omit this, you will be prompted for the password instead (more secure).
+
+- `File`
+    - This will allow you to save your results to the given file.
