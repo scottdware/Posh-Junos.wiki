@@ -96,3 +96,56 @@ This function allows you to execute commands on a given Junos device. The comman
 
 - `File`
     - This will allow you to save your results to the given file.
+
+#### Examples
+
+`Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine"`
+
+Will prompt you for a password, and display the following:
+
+```
+Password: ********
+node0:
+--------------------------------------------------------------------------
+Routing Engine status:
+    Temperature                 49 degrees C / 120 degrees F
+    CPU temperature             47 degrees C / 116 degrees F
+    Total memory              2048 MB Max  1249 MB used ( 61 percent)
+      Control plane memory    1088 MB Max   598 MB used ( 55 percent)
+      Data plane memory        960 MB Max   653 MB used ( 68 percent)
+    CPU utilization:
+      User                       9 percent
+      Background                 0 percent
+      Kernel                    10 percent
+      Interrupt                  0 percent
+      Idle                      81 percent
+    Model                          RE-SRX240H2
+    Serial ID                      AAFR9319
+    Start time                     2014-03-26 04:20:16 EDT
+    Uptime                         5 days, 5 hours, 19 minutes, 17 seconds
+    Last reboot reason             Router rebooted after a normal shutdown.
+    Load averages:                 1 minute   5 minute  15 minute
+                                       0.44       0.40       0.37
+
+node1:
+--------------------------------------------------------------------------
+Routing Engine status:
+    Temperature                 46 degrees C / 114 degrees F
+    CPU temperature             44 degrees C / 111 degrees F
+    Total memory              2048 MB Max  1106 MB used ( 54 percent)
+      Control plane memory    1088 MB Max   457 MB used ( 42 percent)
+      Data plane memory        960 MB Max   653 MB used ( 68 percent)
+    CPU utilization:
+      User                       5 percent
+      Background                 0 percent
+      Kernel                     4 percent
+      Interrupt                  0 percent
+      Idle                      91 percent
+    Model                          RE-SRX240H2
+    Serial ID                      AAFR9312
+    Start time                     2014-03-26 10:14:45 EDT
+    Uptime                         4 days, 23 hours, 24 minutes, 48 seconds
+    Last reboot reason             Router rebooted after a normal shutdown.
+    Load averages:                 1 minute   5 minute  15 minute
+                                       0.07       0.04       0.04
+```
