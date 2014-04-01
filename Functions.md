@@ -203,3 +203,22 @@ Entering configuration mode
 commit complete
 Exiting configuration mode
 ```
+
+### `Get-JunosFacts`
+
+This function will allow you to query a given Junos device and get such information as software version, model number/type, hostname, etc.
+
+There are four (4) parameters that can be specified, two (2) of them being optional:
+
+**Mandatory**
+- `Device`
+    - The Junos device you wish to query.
+- `User`
+    - The username you want to connect as.
+
+**Optional**
+- `Password`
+    - The password for the username specified. If you omit this, you will be prompted for the
+password instead (more secure).
+- `Display`
+    - If this option is specified, the information is displayed to the console/screen. If then the information is best suited as being stored in a variable.
