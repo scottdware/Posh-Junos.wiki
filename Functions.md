@@ -238,14 +238,20 @@ Will output the following information to your console/screen:
 Password: ********
 RE: node0
         Hostname: firewall-1
-        Model: srx240h
-        Software Version: 11.4R9.4
+        Model: srx3600
+        Software Version: 11.4R7.5
         Software Type: junos
+        Last Boot: 2014-03-08 02:09:22 EST (3w3d 11:27)
+        Last Configured: 2014-04-01 14:07:19 EDT (00:29:49) by admin
+        Uptime: 24 days, 11:28
 RE: node1
         Hostname: firewall-1
-        Model: srx240h
-        Software Version: 11.4R9.4
+        Model: srx3600
+        Software Version: 11.4R7.5
         Software Type: junos
+        Last Boot: 2013-12-10 04:25:34 EST (16w0d 09:11)
+        Last Configured: 2014-04-01 14:07:20 EDT (00:29:48) by admin
+        Uptime: 112 days,  9:12
 ```
 
 Assigning the output to a variable produces the same information, except that it is not displayed.
