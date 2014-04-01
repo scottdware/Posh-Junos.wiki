@@ -72,9 +72,9 @@ Exiting configuration mode
 
 #### Screenshots
 
-![](https://raw.githubusercontent.com/scottdware/images/master/console1.jpg)
+Here is a screenshot of the progress indicator when you configure multiple devices.
 
-![](https://raw.githubusercontent.com/scottdware/images/master/console2.jpg)
+![](https://raw.githubusercontent.com/scottdware/images/master/console1.jpg)
 
 ### `Invoke-RpcCommand`
 
