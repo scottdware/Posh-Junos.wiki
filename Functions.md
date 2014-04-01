@@ -42,7 +42,7 @@ First off, you **_must_** have a header row in your .CSV file, as it will help d
 - If you have values that contain a space, such as an interface description...please enclose them in double-quotes `""`.
 
 **NOTE:**
-> If you just want to configure the devices with the same configuration, no templating, then in the .CSV file all you have to do is have the `device, user, password` columns like the above screenshot. And your configuration file should have all of the commands that you want to issue.
+> If you just want to configure the devices with the same configuration, no templating, then in the .CSV file all you have to do is have the `device, user, password` columns like the above screenshot. And your configuration file should have all of the commands that you want to issue, without any `{0}` type variables.
 
 After these three columns, then you can place any other configurable items you wish. If you remember back in our example configuration file, our first variable started with `{0}`. This number references the first column that you can use to store your configurable items. So basically it's the 4th column, as the first three are reserved.
 
