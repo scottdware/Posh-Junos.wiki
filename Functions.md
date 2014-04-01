@@ -1,12 +1,14 @@
 ### `Invoke-JunosConfig`
 
-This function allows you to configure multiple Junos devices using a template-style format. The command takes two mandatory arguments, and one optional one:
+This function allows you to configure multiple Junos devices using a template-style format, for custom/unique configurations per device, or just using the same commands for all devices.
+
+The command takes two mandatory arguments, and one optional one:
 
 **Mandatory**
 - `ConfigFile`
     - This is the text file that has all of your commands that you wish to deploy.
 
-- `DeviceCSV`
+- `DeviceList`
     - This is the .CSV file that has all of your devices, credentials, and configurable items that will be referenced in the configuration file.
 
 **Optional**
@@ -38,6 +40,8 @@ First off, you **_must_** have a header row in your .CSV file, as it will help d
 
 - All subsequent column names must **_NOT_** contain the following characters: `- _ <space>`. I recommend using "camelCase" style naming.
 - If you have values that contain a space, such as an interface description...please enclose them in double-quotes `""`.
+
+> If you just want to configure the devices with all of the same commands in your file, then in the .CSV file all you have to do is have the `device, user, password` columns like the above screenshot.
 
 After these three columns, then you can place any other configurable items you wish. If you remember back in our example configuration file, our first variable started with `{0}`. This number references the first column that you can use to store your configurable items. So basically it's the 4th column, as the first three are reserved.
 
