@@ -227,4 +227,22 @@ password instead (more secure).
 
 `Get-JunosFacts -Device firewall-1.company.com -User admin -Display`
 
+Will output the following information to your console/screen:
+
+```
+Password: ********
+RE: node0
+        Hostname: firewall-1
+        Model: srx240h
+        Software Version: 11.4R9.4
+        Software Type: junos
+RE: node1
+        Hostname: firewall-1
+        Model: srx240h
+        Software Version: 11.4R9.4
+        Software Type: junos
+```
+
+Assigning the output to a variable produces the same information, except that it is not displayed.
+
 `$results = Get-JunosFacts -Device firewall-1.company.com -User admin -Password somepass`
