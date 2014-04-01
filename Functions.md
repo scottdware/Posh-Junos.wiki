@@ -222,3 +222,9 @@ There are four (4) parameters that can be specified, two (2) of them being optio
 password instead (more secure).
 - `Display`
     - If this option is specified, the information is displayed to the console/screen. If then the information is best suited as being stored in a variable.
+
+#### Examples
+
+`Get-JunosFacts -Device firewall-1.company.com -User admin -Display`
+
+`$results = Get-JunosFacts -Device firewall-1.company.com -User admin -Password somepass`
