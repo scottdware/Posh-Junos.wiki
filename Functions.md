@@ -106,15 +106,13 @@ This function allows you to execute RPC commands, such as any "show" command.
 
 #### Examples
 
-Here are some examples of how this command can be used.
-
 **Single command**
 
-`Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine"`
-
-Will prompt you for a password, and display the following:
-
 ```
+Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine"
+
+Returns:
+
 Password: ********
 node0:
 --------------------------------------------------------------------------
@@ -141,11 +139,11 @@ Routing Engine status:
 
 **Multiple commands**
 
-`Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine; show system storage"`
-
-Then the output will look similar to this:
-
 ```
+Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine; show system storage"
+
+Returns:
+
 Password: ********
 Routing Engine status:
     Temperature                 49 degrees C / 120 degrees F
@@ -198,13 +196,13 @@ set system ntp server 192.168.1.2
 commit and-quit
 ```
 
-Now you want to configure a device quickly with this file. Execute the following command:
-
-`Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command commands.txt`
-
-And your output should be something like:
+You can quickly configure the device by executing the following command:
 
 ```
+Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command commands.txt`
+
+Returns:
+
 Password: ********
 Entering configuration mode
 commit complete
@@ -234,11 +232,11 @@ then the information is best suited as being stored in a variable.
 
 #### Examples
 
-`Get-JunosFacts -Device firewall-1.company.com -User admin -Display`
-
-Will output the following information to your console/screen:
-
 ```
+Get-JunosFacts -Device firewall-1.company.com -User admin -Display
+
+Returns:
+
 Password: ********
 RE: node0
         Hostname: firewall-1
@@ -286,13 +284,11 @@ This function will allow you to create the necessary configuration to add multi 
 
 #### Examples
 
-Issuing the following command
-
-`Get-SRXProxyID -Local 192.168.1.0/24, 10.1.1.55/32 -Remote 172.18.0.0/24 -VPN Vendor-ABC`
-
-Will output
-
 ```
+Get-SRXProxyID -Local 192.168.1.0/24, 10.1.1.55/32 -Remote 172.18.0.0/24 -VPN Vendor-ABC
+
+Returns:
+
 set security ipsec vpn Vendor-ABC traffic-selector TS1 local-ip 192.168.1.0/24 remote-ip 172.18.0.0/24
 set security ipsec vpn Vendor-ABC traffic-selector TS2 local-ip 10.1.1.55/32 remote-ip 172.18.0.0/24
 ```
