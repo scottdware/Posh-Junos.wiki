@@ -15,7 +15,7 @@ Allows the configuration of Junos devices (Juniper Networks) using a template-ba
 - `-File`
     - If specified, all logging will be sent to the file specified here, instead of to the default location (current working directory where the script is run, named "junos-config.log").
 
-#### Config File Format
+#### Configuration File Format
 
 All of the commands must be in `set` format, and the custom value that you want to configure must be referenced by using the following format:
 
@@ -50,7 +50,7 @@ For example, you are configuring a source IP address for logging, so you could n
 
 ![](https://raw.githubusercontent.com/scottdware/images/master/csv2.jpg)
 
-If you have a lot more items, then in your configuration file just be sure to match the columns in sequential order. So `{1}` would be column 5 (E), `{2}` would be column 6 (F), etc.
+If you have a lot more items, then in your configuration file just be sure to match the columns in sequential order. So `{1}` would be column E, `{2}` would be column F, etc.
 
 #### Log File
 
@@ -83,23 +83,25 @@ Here is a screenshot of the progress indicator when you configure multiple devic
 
 ### `Invoke-RpcCommand`
 
-This function allows you to execute commands on a given Junos device. The command takes the following arguments:
+This function allows you to execute RPC commands, such as any "show" command.
+
+#### Parameters
 
 **Mandatory**
-- `Device`
+- `-Device`
     - The Junos device you wish to execute the command on.
 
-- `Command`
+- `-Command`
     - The command that you want to execute. Please enclose in double quotes "". To execute multiple commands, separate them using a ; (see examples). You can also specify a file that has the commands you want to run (one per line). This is good for quick configuration of devices, also!
 
-- `User`
+- `-User`
     - The username you want to execute the command as.
 
 **Optional**
-- `Password`
+- `-Password`
     - The password for the username specified. If you omit this, you will be prompted for the password instead (more secure).
 
-- `File`
+- `-File`
     - This will allow you to save your results to the given file.
 
 #### Examples
@@ -211,22 +213,24 @@ Exiting configuration mode
 
 ### `Get-JunosFacts`
 
-This function will allow you to query a given Junos device and get such information as software version, model number/type, hostname, etc.
+This function will get such information as hostname, software version, software type, model, etc.
 
-There are four (4) parameters that can be specified, two (2) of them being optional:
+#### Parameters
 
 **Mandatory**
-- `Device`
+- `-Device`
     - The Junos device you wish to query.
-- `User`
+- `-User`
     - The username you want to connect as.
 
 **Optional**
-- `Password`
+- `-Password`
     - The password for the username specified. If you omit this, you will be prompted for the
 password instead (more secure).
-- `Display`
-    - If this option is specified, the information is displayed to the console/screen. If then the information is best suited as being stored in a variable.
+
+- `-Display`
+    - If this option is specified, the information is displayed to the console/screen. If omitted,
+then the information is best suited as being stored in a variable.
 
 #### Examples
 
@@ -262,22 +266,22 @@ Assigning the output to a variable produces the same information, except that it
 
 ### `Get-SRXProxyID`
 
-This function will allow you to create the necessary configuration to add multi proxy-ID support to your IPsec VPN tunnel. Juniper calls this "traffic-selectors," and some other vendors call these "proxy-ID's."
+This function will allow you to create the necessary configuration to add multi proxy-ID support to your IPsec VPN tunnel. Juniper calls this "traffic-selectors."
 
-The function takes three (3) mandatory options, and one (1) optional parameter:
+#### Parameters
 
 **Mandatory**
-- `Local`
+- `-Local`
     - Specify the local (your) IP addresses or subnets. Please include the subnet mask in CIDR notation, and separate multiple entries with a comma.
 
-- `Remote`
+- `-Remote`
     - Specify the remote end IP addresses or subnets. Please include the subnet mask in CIDR notation, and separate multiple entries with a comma.
 
 - `VPN`
     - Specify the VPN that you want to add these traffic-selectors to. Must match the name you have defined under your IPsec VPN configuration.
 
 **Optional**
-- `File`
+- `-File`
     - This will allow you to save your results to the given file.
 
 #### Examples
