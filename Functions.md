@@ -260,3 +260,26 @@ RE: node1
 Assigning the output to a variable produces the same information, except that it is not displayed.
 
 `$results = Get-JunosFacts -Device firewall-1.company.com -User admin -Password somepass`
+
+### `Get-SRXProxyID`
+
+This function will allow you to create the necessary configuration to add multi proxy-ID support to your IPsec VPN tunnel. Juniper calls this "traffic-selectors," and some other vendors call these "proxy-ID's."
+
+The function takes three (3) mandatory options, and one (1) optional parameter:
+
+**Mandatory**
+- `Local`
+    - Specify the local (your) IP addresses or subnets.
+
+- `Remote`
+    - Specify the remote end IP addresses or subnets.
+
+- `VPN`
+    - Specify the VPN that you want to add these traffic-selectors to. Must match the name you have defined under your IPsec VPN configuration.
+
+**Optional**
+- `File`
+    - This will allow you to save your results to the given file.
+
+#### Examples
+
