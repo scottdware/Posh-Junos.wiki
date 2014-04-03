@@ -269,10 +269,10 @@ The function takes three (3) mandatory options, and one (1) optional parameter:
 
 **Mandatory**
 - `Local`
-    - Specify the local (your) IP addresses or subnets.
+    - Specify the local (your) IP addresses or subnets. Please include the subnet mask in CIDR notation, and separate multiple entries with a comma.
 
 - `Remote`
-    - Specify the remote end IP addresses or subnets.
+    - Specify the remote end IP addresses or subnets. Please include the subnet mask in CIDR notation, and separate multiple entries with a comma.
 
 - `VPN`
     - Specify the VPN that you want to add these traffic-selectors to. Must match the name you have defined under your IPsec VPN configuration.
