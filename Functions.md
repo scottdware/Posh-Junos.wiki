@@ -111,7 +111,7 @@ This function allows you to execute RPC commands, such as any "show" command.
 ```
 Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine"
 
-Returns:
+-- Output --
 
 Password: ********
 node0:
@@ -142,7 +142,7 @@ Routing Engine status:
 ```
 Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine; show system storage"
 
-Returns:
+-- Output --
 
 Password: ********
 Routing Engine status:
@@ -201,7 +201,7 @@ You can quickly configure the device by executing the following command:
 ```
 Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command commands.txt`
 
-Returns:
+-- Output --
 
 Password: ********
 Entering configuration mode
@@ -235,7 +235,7 @@ then the information is best suited as being stored in a variable.
 ```
 Get-JunosFacts -Device firewall-1.company.com -User admin -Display
 
-Returns:
+-- Output --
 
 Password: ********
 RE: node0
@@ -287,7 +287,7 @@ This function will allow you to create the necessary configuration to add multi 
 ```
 Get-SRXProxyID -Local 192.168.1.0/24, 10.1.1.55/32 -Remote 172.18.0.0/24 -VPN Vendor-ABC
 
-Returns:
+-- Output --
 
 set security ipsec vpn Vendor-ABC traffic-selector TS1 local-ip 192.168.1.0/24 remote-ip 172.18.0.0/24
 set security ipsec vpn Vendor-ABC traffic-selector TS2 local-ip 10.1.1.55/32 remote-ip 172.18.0.0/24
