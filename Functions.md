@@ -12,8 +12,8 @@ The command takes two mandatory arguments, and one optional one:
     - This is the .CSV file that has all of your devices, credentials, and configurable items that will be referenced in the configuration file.
 
 **Optional**
-- `LogFile`
-    - If you have this option specified, all of the results will be logged to a file that you specify. Please note that if you are configuring a lot of devices, and you don't log to a file, your console can get filled up quite a bit.
+- `File`
+    - If you have this option specified, all of the results will be logged to the file that you specify, instead of to the default location (current working directory where the script is run, named "junos-config.log").
 
 #### Config File Format
 
