@@ -60,6 +60,7 @@ If you specified sending your logs to a file, then the file will look like somet
 [03/28/2014 10:05:07] Starting configuration on firewall-1.company.com...
 [03/28/2014 10:05:08] ERROR: Couldn't establish a connection to firewall-1.company.com.
 [03/28/2014 10:05:08] Please verify your credentials, and that the device is reachable.
+
 [03/28/2014 10:05:22] Starting configuration on 192.168.1.254...
 warning: Clustering enabled; using private edit
 warning: uncommitted changes will be discarded on exit
