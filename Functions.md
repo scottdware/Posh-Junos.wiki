@@ -1,19 +1,19 @@
 ### `Invoke-JunosConfig`
 
-This function allows you to configure multiple Junos devices using a template-style format, for custom/unique configurations per device, or just using the same commands for all devices.
+Allows the configuration of Junos devices (Juniper Networks) using a template-based configuration format so that you can specify different values unique to each device, if you wish.
 
-The command takes two mandatory arguments, and one optional one:
+#### Parameters
 
 **Mandatory**
-- `ConfigFile`
-    - This is the text file that has all of your commands that you wish to deploy.
+- `-ConfigFile`
+    - Specifies the text file that has the configuration template (commands) that you wish to deploy. Please make sure that your commands are in 'set' format.
 
-- `DeviceList`
-    - This is the .CSV file that has all of your devices, credentials, and configurable items that will be referenced in the configuration file.
+- `-DeviceList`
+    - Specifies the .CSV file that has all of the devices, credentials, and configurable items if necessary.
 
 **Optional**
-- `File`
-    - If you have this option specified, all of the results will be logged to the file that you specify, instead of to the default location (current working directory where the script is run, named "junos-config.log").
+- `-File`
+    - If specified, all logging will be sent to the file specified here, instead of to the default location (current working directory where the script is run, named "junos-config.log").
 
 #### Config File Format
 
