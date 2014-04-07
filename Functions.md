@@ -275,7 +275,7 @@ This function will allow you to create the necessary configuration to add multi 
 - `-Remote`
     - Specify the remote end IP addresses or subnets. Please include the subnet mask in CIDR notation, and separate multiple entries with a comma.
 
-- `VPN`
+- `-VPN`
     - Specify the VPN that you want to add these traffic-selectors to. Must match the name you have defined under your IPsec VPN configuration.
 
 **Optional**
