@@ -209,59 +209,6 @@ commit complete
 Exiting configuration mode
 ```
 
-### `Get-JunosFacts`
-
-This function will get such information as hostname, software version, software type, model, etc.
-
-#### Parameters
-
-**Mandatory**
-- `-Device`
-    - The Junos device you wish to query.
-- `-User`
-    - The username you want to connect as.
-
-**Optional**
-- `-Password`
-    - The password for the username specified. If you omit this, you will be prompted for the
-password instead (more secure).
-
-- `-Display`
-    - If this option is specified, the information is displayed to the console/screen. If omitted,
-then the information is best suited as being stored in a variable.
-
-#### Examples
-
-```
-Get-JunosFacts -Device firewall-1.company.com -User admin -Display
-
--- Output --
-
-Password: ********
-RE: node0
-        Hostname: firewall-1
-        Model: srx3600
-        Software Version: 11.4R7.5
-        Software Type: junos
-        Last Boot: 2014-03-08 02:09:22 EST (3w3d 11:27)
-        Last Configured: 2014-04-01 14:07:19 EDT (00:29:49) by admin
-        Uptime: 24 days, 11:28
-        Serial Number: AAAA19248573
-RE: node1
-        Hostname: firewall-1
-        Model: srx3600
-        Software Version: 11.4R7.5
-        Software Type: junos
-        Last Boot: 2013-12-10 04:25:34 EST (16w0d 09:11)
-        Last Configured: 2014-04-01 14:07:20 EDT (00:29:48) by admin
-        Uptime: 112 days,  9:12
-        Serial Number: BBBB18924094
-```
-
-Assigning the output to a variable produces the same information, except that it is not displayed.
-
-`$results = Get-JunosFacts -Device firewall-1.company.com -User admin -Password somepass`
-
 ### `Get-SRXProxyID`
 
 This function will allow you to create the necessary configuration to add multi proxy-ID support to your IPsec VPN tunnel. Juniper calls this "traffic-selectors."
