@@ -250,15 +250,19 @@ This function will get such information as hostname, software version, software 
 
 **Mandatory**
 - `-Device`
+
     - The Junos device you wish to query.
 - `-User`
+
     - The username you want to connect as.
 
 **Optional**
 - `-Password`
+
     - The password for the username specified. If you omit this, you will be prompted for the password instead (more secure).
 
 - `-Display`
+
     - If this option is specified, the information is displayed to the console/screen. If omitted, then the information is best suited as being stored in a variable.
 
 #### Examples
