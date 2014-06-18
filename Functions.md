@@ -238,8 +238,8 @@ Get-SRXProxyID -Local 192.168.1.0/24, 10.1.1.55/32 -Remote 172.18.0.0/24 -VPN Ve
 
 -- Copy & Paste into SRX --
 
-set security ipsec vpn Vendor-ABC traffic-selector 192.168.1.0/24_172.18.0.0/24 local-ip 192.168.1.0/24 remote-ip 172.18.0.0/24
-set security ipsec vpn Vendor-ABC traffic-selector 10.1.1.55/32_172.18.0.0/24 local-ip 10.1.1.55/32 remote-ip 172.18.0.0/24
+set security ipsec vpn Vendor-ABC traffic-selector TS1 local-ip 192.168.1.0/24 remote-ip 172.18.0.0/24
+set security ipsec vpn Vendor-ABC traffic-selector TS2 local-ip 10.1.1.55/32 remote-ip 172.18.0.0/24
 ```
 
 ### `Get-Junos`
