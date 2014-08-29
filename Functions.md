@@ -26,9 +26,14 @@ This variable will be referenced in the .CSV file (see the section below for det
 For example, say we want to configure logging on a few devices, but each of them will be sourced from a different IP address. We create a configuration file that looks like the following:
 
 ```
+configure
 set system syslog source-address {0}
 set system syslog host 1.1.1.1 port 514
+commit
 ```
+
+**NOTE:**
+> The configuration file must start with `configure` and end with `commit`.
 
 Now we move ahead to the .CSV file, and how we reference this value.
 
