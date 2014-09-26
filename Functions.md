@@ -144,6 +144,8 @@ Routing Engine status:
 
 **Multiple commands**
 
+Multiple commands can be run by separating each command with a `;`:
+
 ```
 Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine; show system storage"
 
@@ -214,7 +216,7 @@ commit complete
 Exiting configuration mode
 ```
 
-### `Get-SRXProxyID`
+### `Get-TrafficSelector`
 
 This function will allow you to create the necessary configuration to add multi proxy-ID support to your IPsec VPN tunnel. Juniper calls this "traffic-selectors."
 
@@ -237,7 +239,7 @@ This function will allow you to create the necessary configuration to add multi 
 #### Examples
 
 ```
-Get-SRXProxyID -Local 192.168.1.0/24, 10.1.1.55/32 -Remote 172.18.0.0/24 -VPN Vendor-ABC
+Get-TrafficSelector -Local 192.168.1.0/24, 10.1.1.55/32 -Remote 172.18.0.0/24 -VPN Vendor-ABC
 
 -- Output --
 
