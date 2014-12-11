@@ -2,10 +2,10 @@ Welcome to the Posh-Junos wiki! You will find more detailed information here abo
 
 ### Functions
 
+- [Get-Junos] (https://github.com/scottdware/Posh-Junos/wiki/Functions#get-junos)
 - [Invoke-JunosConfig](https://github.com/scottdware/Posh-Junos/wiki/Functions#invoke-junosconfig)
 - [Invoke-RpcCommand] (https://github.com/scottdware/Posh-Junos/wiki/Functions#invoke-rpccommand)
-- [Get-TrafficSelector] (https://github.com/scottdware/Posh-Junos/wiki/Functions#get-trafficselector)
-- [Get-Junos] (https://github.com/scottdware/Posh-Junos/wiki/Functions#get-junos)
+- [New-TrafficSelector] (https://github.com/scottdware/Posh-Junos/wiki/Functions#new-trafficselector)
 
 ### To-do's
 
