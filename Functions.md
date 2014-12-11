@@ -1,3 +1,60 @@
+### `Get-Junos`
+
+This function will get such information as hostname, software version, software type, model, etc.
+
+#### Parameters
+
+**Mandatory**
+- `-Device`
+
+    - The Junos device you wish to query.
+- `-User`
+
+    - The username you want to connect as.
+
+**Optional**
+- `-Password`
+
+    - The password for the username specified. If you omit this, you will be prompted for the password instead (more secure).
+
+- `-Display`
+
+    - If this option is specified, the information is displayed to the console/screen. If omitted, then the information is best suited as being stored in a variable.
+
+#### Examples
+
+```
+Get-JunosFacts -Device firewall-1.company.com -User admin -Display
+Password: ********
+
+-- Output --
+
+RE: node0
+        Hostname: prod-fw
+        Model: srx3600
+        Software Version: 11.4R7.5
+        Software Type: junos
+RE: node1
+        Hostname: prod-fw
+        Model: srx3600
+        Software Version: 11.4R7.5
+        Software Type: junos
+```
+
+**Store Results in a Variable**
+
+```
+$results = Get-JunosFacts -Device firewall-1.company.com -User admin
+Password: ********
+
+-- $results will Output --
+
+Name                           Value
+----                           -----
+node0                          {host-name, software-version, model, software-type}
+node1                          {host-name, software-version, model, software-type}
+```
+
 ### `Invoke-JunosConfig`
 
 Allows the configuration of Junos devices (Juniper Networks) using a template-based configuration format so that you can specify different values unique to each device, if you wish.
@@ -216,7 +273,7 @@ commit complete
 Exiting configuration mode
 ```
 
-### `Get-TrafficSelector`
+### `New-TrafficSelector`
 
 This function will allow you to create the necessary configuration to add multi proxy-ID support to your IPsec VPN tunnel. Juniper calls this "traffic-selectors."
 
@@ -239,7 +296,7 @@ This function will allow you to create the necessary configuration to add multi 
 #### Examples
 
 ```
-Get-TrafficSelector -Local 192.168.1.0/24, 10.1.1.55/32 -Remote 172.18.0.0/24 -VPN Vendor-ABC
+New-TrafficSelector -Local 192.168.1.0/24, 10.1.1.55/32 -Remote 172.18.0.0/24 -VPN Vendor-ABC
 
 -- Output --
 
@@ -247,61 +304,4 @@ Get-TrafficSelector -Local 192.168.1.0/24, 10.1.1.55/32 -Remote 172.18.0.0/24 -V
 
 set security ipsec vpn Vendor-ABC traffic-selector TS1 local-ip 192.168.1.0/24 remote-ip 172.18.0.0/24
 set security ipsec vpn Vendor-ABC traffic-selector TS2 local-ip 10.1.1.55/32 remote-ip 172.18.0.0/24
-```
-
-### `Get-Junos`
-
-This function will get such information as hostname, software version, software type, model, etc.
-
-#### Parameters
-
-**Mandatory**
-- `-Device`
-
-    - The Junos device you wish to query.
-- `-User`
-
-    - The username you want to connect as.
-
-**Optional**
-- `-Password`
-
-    - The password for the username specified. If you omit this, you will be prompted for the password instead (more secure).
-
-- `-Display`
-
-    - If this option is specified, the information is displayed to the console/screen. If omitted, then the information is best suited as being stored in a variable.
-
-#### Examples
-
-```
-Get-JunosFacts -Device firewall-1.company.com -User admin -Display
-Password: ********
-
--- Output --
-
-RE: node0
-        Hostname: prod-fw
-        Model: srx3600
-        Software Version: 11.4R7.5
-        Software Type: junos
-RE: node1
-        Hostname: prod-fw
-        Model: srx3600
-        Software Version: 11.4R7.5
-        Software Type: junos
-```
-
-**Store Results in a Variable**
-
-```
-$results = Get-JunosFacts -Device firewall-1.company.com -User admin
-Password: ********
-
--- $results will Output --
-
-Name                           Value
-----                           -----
-node0                          {host-name, software-version, model, software-type}
-node1                          {host-name, software-version, model, software-type}
 ```
