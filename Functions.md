@@ -55,6 +55,136 @@ node0                          {host-name, software-version, model, software-typ
 node1                          {host-name, software-version, model, software-type}
 ```
 
+### `Invoke-JunosCommand`
+
+This function allows you to execute any RPC command, such as "show, request, etc."
+
+#### Parameters
+
+**Mandatory**
+- `-Device`
+    - The Junos device you wish to execute the command on.
+
+- `-Command`
+    - The command that you want to execute. Please enclose in double quotes "". To execute multiple commands, separate them using a ; (see examples). You can also specify a file that has the commands you want to run (one per line). This is good for quick configuration of devices, also!
+
+- `-User`
+    - The username you want to execute the command as.
+
+**Optional**
+- `-Password`
+    - The password for the username specified. If you omit this, you will be prompted for the password instead (more secure).
+
+- `-File`
+    - This will allow you to save your results to the given file.
+
+#### Examples
+
+**Single command**
+
+```
+Invoke-JunosCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine"
+
+-- Output --
+
+Password: ********
+node0:
+--------------------------------------------------------------------------
+Routing Engine status:
+    Temperature                 49 degrees C / 120 degrees F
+    CPU temperature             47 degrees C / 116 degrees F
+    Total memory              2048 MB Max  1249 MB used ( 61 percent)
+      Control plane memory    1088 MB Max   598 MB used ( 55 percent)
+      Data plane memory        960 MB Max   653 MB used ( 68 percent)
+    CPU utilization:
+      User                       9 percent
+      Background                 0 percent
+      Kernel                    10 percent
+      Interrupt                  0 percent
+      Idle                      81 percent
+    Model                          RE-SRX240H2
+    Serial ID                      AAFR9319
+    Start time                     2014-03-26 04:20:16 EDT
+    Uptime                         5 days, 5 hours, 19 minutes, 17 seconds
+    Last reboot reason             Router rebooted after a normal shutdown.
+    Load averages:                 1 minute   5 minute  15 minute
+                                       0.44       0.40       0.37
+```
+
+**Multiple commands**
+
+Multiple commands can be run by separating each command with a `;`:
+
+```
+Invoke-JunosCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine; show system storage"
+
+-- Output --
+
+Password: ********
+Routing Engine status:
+    Temperature                 49 degrees C / 120 degrees F
+    CPU temperature             48 degrees C / 118 degrees F
+    Total memory              2048 MB Max  1249 MB used ( 61 percent)
+      Control plane memory    1088 MB Max   598 MB used ( 55 percent)
+      Data plane memory        960 MB Max   653 MB used ( 68 percent)
+    CPU utilization:
+      User                      10 percent
+      Background                 0 percent
+      Kernel                     9 percent
+      Interrupt                  0 percent
+      Idle                      81 percent
+    Model                          RE-SRX240H2
+    Serial ID                      AAFR9319
+    Start time                     2014-03-26 04:20:16 EDT
+    Uptime                         5 days, 5 hours, 23 minutes, 37 seconds
+    Last reboot reason             Router rebooted after a normal shutdown.
+    Load averages:                 1 minute   5 minute  15 minute
+                                       0.14       0.28       0.32
+Filesystem              Size       Used      Avail  Capacity   Mounted on
+/dev/da0s1a             610M       153M       408M       27%  /
+devfs                   1.0K       1.0K         0B      100%  /dev
+/dev/md0                 20M       6.4M        12M       36%  /junos
+/cf/packages            610M       153M       408M       27%  /junos/cf/packages
+devfs                   1.0K       1.0K         0B      100%  /junos/cf/dev
+/dev/md1                405M       405M         0B      100%  /junos
+/cf                      20M       6.4M        12M       36%  /junos/cf
+devfs                   1.0K       1.0K         0B      100%  /junos/dev/
+/cf/packages            610M       153M       408M       27%  /junos/cf/packages1
+procfs                  4.0K       4.0K         0B      100%  /proc
+/dev/bo0s3e              46M        70K        42M        0%  /config
+/dev/bo0s3f             618M       216M       352M       38%  /cf/var
+/dev/md2                336M        29M       280M        9%  /mfs
+/cf/var/jail            618M       216M       352M       38%  /jail/var
+/cf/var/log             618M       216M       352M       38%  /jail/var/log
+devfs                   1.0K       1.0K         0B      100%  /jail/dev
+/dev/md3                 63M       4.0K        58M        0%  /mfs/var/run/utm
+/dev/md4                1.8M       4.0K       1.7M        0%  /jail/mfs
+```
+
+**Executing commands from a file**
+
+Say you have a file named `commands.txt` and it has the following commands:
+
+```
+configure
+set system host-name firewall-1
+set system ntp server 192.168.1.2
+commit and-quit
+```
+
+You can quickly configure the device by executing the following command:
+
+```
+Invoke-JunosCommand -Device firewall-1.company.com -User admin -Command commands.txt`
+
+-- Output --
+
+Password: ********
+Entering configuration mode
+commit complete
+Exiting configuration mode
+```
+
 ### `Invoke-JunosConfig`
 
 Allows the configuration of Junos devices (Juniper Networks) using a template-based configuration format so that you can specify different values unique to each device, if you wish.
@@ -142,136 +272,6 @@ Exiting configuration mode
 Here is a screenshot of the progress indicator when you configure multiple devices.
 
 ![](https://raw.githubusercontent.com/scottdware/images/master/console1.jpg)
-
-### `Invoke-RpcCommand`
-
-This function allows you to execute RPC commands, such as any "show" command.
-
-#### Parameters
-
-**Mandatory**
-- `-Device`
-    - The Junos device you wish to execute the command on.
-
-- `-Command`
-    - The command that you want to execute. Please enclose in double quotes "". To execute multiple commands, separate them using a ; (see examples). You can also specify a file that has the commands you want to run (one per line). This is good for quick configuration of devices, also!
-
-- `-User`
-    - The username you want to execute the command as.
-
-**Optional**
-- `-Password`
-    - The password for the username specified. If you omit this, you will be prompted for the password instead (more secure).
-
-- `-File`
-    - This will allow you to save your results to the given file.
-
-#### Examples
-
-**Single command**
-
-```
-Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine"
-
--- Output --
-
-Password: ********
-node0:
---------------------------------------------------------------------------
-Routing Engine status:
-    Temperature                 49 degrees C / 120 degrees F
-    CPU temperature             47 degrees C / 116 degrees F
-    Total memory              2048 MB Max  1249 MB used ( 61 percent)
-      Control plane memory    1088 MB Max   598 MB used ( 55 percent)
-      Data plane memory        960 MB Max   653 MB used ( 68 percent)
-    CPU utilization:
-      User                       9 percent
-      Background                 0 percent
-      Kernel                    10 percent
-      Interrupt                  0 percent
-      Idle                      81 percent
-    Model                          RE-SRX240H2
-    Serial ID                      AAFR9319
-    Start time                     2014-03-26 04:20:16 EDT
-    Uptime                         5 days, 5 hours, 19 minutes, 17 seconds
-    Last reboot reason             Router rebooted after a normal shutdown.
-    Load averages:                 1 minute   5 minute  15 minute
-                                       0.44       0.40       0.37
-```
-
-**Multiple commands**
-
-Multiple commands can be run by separating each command with a `;`:
-
-```
-Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command "show chassis routing-engine; show system storage"
-
--- Output --
-
-Password: ********
-Routing Engine status:
-    Temperature                 49 degrees C / 120 degrees F
-    CPU temperature             48 degrees C / 118 degrees F
-    Total memory              2048 MB Max  1249 MB used ( 61 percent)
-      Control plane memory    1088 MB Max   598 MB used ( 55 percent)
-      Data plane memory        960 MB Max   653 MB used ( 68 percent)
-    CPU utilization:
-      User                      10 percent
-      Background                 0 percent
-      Kernel                     9 percent
-      Interrupt                  0 percent
-      Idle                      81 percent
-    Model                          RE-SRX240H2
-    Serial ID                      AAFR9319
-    Start time                     2014-03-26 04:20:16 EDT
-    Uptime                         5 days, 5 hours, 23 minutes, 37 seconds
-    Last reboot reason             Router rebooted after a normal shutdown.
-    Load averages:                 1 minute   5 minute  15 minute
-                                       0.14       0.28       0.32
-Filesystem              Size       Used      Avail  Capacity   Mounted on
-/dev/da0s1a             610M       153M       408M       27%  /
-devfs                   1.0K       1.0K         0B      100%  /dev
-/dev/md0                 20M       6.4M        12M       36%  /junos
-/cf/packages            610M       153M       408M       27%  /junos/cf/packages
-devfs                   1.0K       1.0K         0B      100%  /junos/cf/dev
-/dev/md1                405M       405M         0B      100%  /junos
-/cf                      20M       6.4M        12M       36%  /junos/cf
-devfs                   1.0K       1.0K         0B      100%  /junos/dev/
-/cf/packages            610M       153M       408M       27%  /junos/cf/packages1
-procfs                  4.0K       4.0K         0B      100%  /proc
-/dev/bo0s3e              46M        70K        42M        0%  /config
-/dev/bo0s3f             618M       216M       352M       38%  /cf/var
-/dev/md2                336M        29M       280M        9%  /mfs
-/cf/var/jail            618M       216M       352M       38%  /jail/var
-/cf/var/log             618M       216M       352M       38%  /jail/var/log
-devfs                   1.0K       1.0K         0B      100%  /jail/dev
-/dev/md3                 63M       4.0K        58M        0%  /mfs/var/run/utm
-/dev/md4                1.8M       4.0K       1.7M        0%  /jail/mfs
-```
-
-**Executing commands from a file**
-
-Say you have a file named `commands.txt` and it has the following commands:
-
-```
-configure
-set system host-name firewall-1
-set system ntp server 192.168.1.2
-commit and-quit
-```
-
-You can quickly configure the device by executing the following command:
-
-```
-Invoke-RpcCommand -Device firewall-1.company.com -User admin -Command commands.txt`
-
--- Output --
-
-Password: ********
-Entering configuration mode
-commit complete
-Exiting configuration mode
-```
 
 ### `New-TrafficSelector`
 
