@@ -64,6 +64,7 @@ This function allows you to execute any RPC command, such as "show, request, etc
 **Mandatory**
 - `-Device`
     - The Junos device you wish to execute the command on. You can also specify a text file with host names or IP addresses (one per line) if you wish to run the command on multiple devices.
+
 > **Note:** This assumes your credentials are the same across all of them, though.
 
 - `-Command`
